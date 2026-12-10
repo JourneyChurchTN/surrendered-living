@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Journey Toward Surrendered Living</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --ground: #333330;
+  --panel: #3F3E3A;
+  --panel-2: #47463F;
+  --ink: #FFFFFF;
+  --ink-soft: #D6D6D2;
+  --ink-quiet: #ABABA7;
+  --rule: #55544E;
+  --orange: #FAB11C;
+  --blue: #185980;
+  --teal: #98D6D2;
+  --grey: #E8E9EB;
+  --slate: #68817E;
+  --charcoal: #333330;
+  --display: "Bebas Neue", "Oswald", Impact, sans-serif;
+  --body: "Montserrat", Arial, Helvetica, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+button { font-family: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.wrap { max-width: 1320px; margin: 0 auto; padding: 40px 32px 32px; display: flex; flex-direction: column; gap: 28px; }
+
+/* Header */
+.eyebrow { font-family: var(--display); letter-spacing: 4px; font-size: 20px; color: var(--orange); }
+h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(48px, 7vw, 76px); line-height: .95; letter-spacing: 1px; text-wrap: balance; }
+.lede { margin: 10px 0 0; max-width: 62ch; color: var(--ink-soft); font-size: 16px; }
+
+/* Area tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { min-height: 46px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--slate); background: transparent; color: var(--ink); font-size: 14.5px; font-weight: 600; }
+.tab:hover { border-color: var(--ink-soft); }
+.tab[aria-selected="true"] { background: var(--orange); border-color: var(--orange); color: var(--charcoal); }
+
+/* Main */
+.main { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 48px; align-items: start; }
+.area-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.area-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 46px; letter-spacing: 1.5px; line-height: 1; color: var(--orange); }
+.pill { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--ink-quiet); color: var(--ink-quiet); }
+.pill.locked { border-color: var(--teal); color: var(--teal); }
+.intro { margin: 0; color: var(--ink-soft); font-size: 15.5px; max-width: 60ch; }
+
+/* The truth that doesn't move */
+.truth { border-left: 4px solid var(--orange); background: var(--panel); border-radius: 0 12px 12px 0; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; }
+.truth-tag { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.truth-tag em { font-style: normal; font-weight: 600; letter-spacing: 1px; color: var(--ink-quiet); border: 1px solid var(--rule); border-radius: 999px; padding: 1px 8px; }
+.truth-text { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.45; text-wrap: pretty; }
+.truth-ref { margin: 0; font-size: 13px; color: var(--ink-quiet); }
+
+/* Funnel */
+.funnel { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.tier { height: 112px; border: 0; padding: 0 64px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; text-align: center;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 44px) 100%, 44px 100%); transition: opacity .2s, transform .2s; }
+.tier .step { font-family: var(--display); font-size: 38px; letter-spacing: 1.5px; line-height: 1; }
+.tier .label { font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.tier[data-i="0"] { width: 100%; background: var(--grey); color: var(--charcoal); }
+.tier[data-i="1"] { width: 84.3%; background: var(--teal); color: var(--charcoal); }
+.tier[data-i="2"] { width: 68.6%; background: var(--blue); color: #fff; padding: 0 56px; }
+.tier[data-i="3"] { width: 52.9%; background: var(--orange); color: var(--charcoal); padding: 0 52px; }
+.funnel.has-pick .tier { opacity: .35; }
+.funnel.has-pick .tier[aria-pressed="true"] { opacity: 1; }
+.funnel-note { margin-top: 6px; font-size: 13px; color: var(--ink-quiet); text-align: center; }
+
+/* Detail panel */
+.detail { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--panel); border-radius: 14px; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; border: 2px solid transparent; }
+.card.is-pick { border-color: var(--card-accent, var(--orange)); }
+.card-head { display: flex; align-items: center; gap: 12px; }
+.chip { font-family: var(--display); font-size: 19px; letter-spacing: 1.4px; padding: 4px 14px; border-radius: 999px; min-width: 124px; text-align: center; }
+.card h3 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink-quiet); }
+.card p { margin: 0; }
+.say { font-size: 17px; font-weight: 600; line-height: 1.5; }
+.sub { color: var(--ink-soft); font-size: 14.5px; margin: 0; }
+.kv { display: grid; grid-template-columns: 120px 1fr; gap: 6px 14px; font-size: 14px; margin: 0; }
+.kv dt { color: var(--ink-quiet); font-weight: 600; }
+.kv dd { margin: 0; color: var(--ink-soft); }
+.next { background: var(--panel-2); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.next .tag { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: var(--orange); }
+
+/* Footer band */
+.band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--rule); padding-top: 22px; }
+.band div { display: flex; flex-direction: column; gap: 4px; }
+.band strong { font-family: var(--display); font-weight: 400; font-size: 24px; letter-spacing: 1px; color: var(--ink); }
+.band span { color: var(--ink-quiet); font-size: 13.5px; }
+.proto { font-size: 12px; color: var(--ink-quiet); margin: 0; }
+
+@media (max-width: 980px) {
+  .main { grid-template-columns: 1fr; }
+  .band { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 24px 16px; }
+  .tier { height: 100px; padding: 0 40px; clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 26px 100%); }
+  .tier[data-i="2"], .tier[data-i="3"] { padding: 0 32px; }
+  .tier .step { font-size: 30px; }
+  .tier .label { font-size: 12px; }
+  .kv { grid-template-columns: 1fr; }
+  .truth-text { font-size: 16.5px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">The Journey Toward</div>
+    <h1>Surrendered Living</h1>
+    <p class="lede">Every area starts with what God says is true. That part doesn't move. What changes is where you are, and the next step you take toward Jesus.</p>
+  </header>
+
+  <nav aria-label="Areas of life">
+    <div class="tabs" role="tablist" id="areas"></div>
+  </nav>
+
+  <main class="main">
+    <section aria-labelledby="area-name">
+      <div class="area-head">
+        <div class="area-title">
+          <h2 id="area-name"></h2>
+        </div>
+        <p class="intro" id="area-intro"></p>
+        <div class="truth" id="truth">
+          <span class="truth-tag">The truth that doesn't move</span>
+          <p class="truth-text" id="truth-text"></p>
+          <p class="truth-ref" id="truth-ref"></p>
+        </div>
+      </div>
+      <div class="funnel" id="funnel"></div>
+      <p class="funnel-note">Tap a step to see where you might be and one way to take a next step.</p>
+    </section>
+    <section class="detail" id="detail" aria-live="polite"></section>
+  </main>
+
+  <footer class="band">
+    <div><strong>Where is God inviting you?</strong><span>Every self-check ends here. Pick one next step, in one area.</span></div>
+    <div><strong>Jump back in where you are</strong><span>The journey isn't always forward. There's no catching up.</span></div>
+    <div><strong>The truth doesn't move</strong><span>Your step does. Self-checks are just for you, and they're never saved.</span></div>
+  </footer>
+  <p class="proto">Journey Church</p>
+</div>
+
+<script>
+const STEPS = [
+  { name: "Exploring",   color: "#E8E9EB", ink: "#333330" },
+  { name: "Engaging",    color: "#98D6D2", ink: "#333330" },
+  { name: "Committed",   color: "#185980", ink: "#FFFFFF" },
+  { name: "Surrendered", color: "#FAB11C", ink: "#333330" }
+];
+
+const AREAS = [
+  {
+    id: "foundational-truth", name: "Foundational Truth", status: "New · draft",
+    intro: "What we believe about Jesus shapes how we live. This is about building your life on what's actually true, not just on what feels true.",
+    truth: "Jesus is God, He died and rose again, and what He says is true for everyone, whether it feels true or not.",
+    ref: "John 14:6 · 1 Corinthians 15:3–4",
+    person: [
+      { label: "Asking honest questions", say: "I have real questions about what Christians believe, and I'm curious what's actually true.", next: "Bring one honest question to a group leader or a pastor. No question is off limits." },
+      { label: "Learning what we believe", say: "I'm learning on purpose what we believe about Jesus, and why it matters.", next: "Take First Steps, and write down anything you're still unsure about." },
+      { label: "Seeing life through it", say: "I know what I believe and why, and it's starting to change how I see the world around me.", next: "The next time a big issue hits the news, ask first: what does Jesus say about this?" },
+      { label: "Standing on it", say: "I build my life on what's true, even when the culture pushes back. And I'm passing it on, by helping others work through their honest questions.", next: "Walk through the basics of faith with someone newer to following Jesus." }
+    ]
+  },
+  {
+    id: "prayer", name: "Prayer and the Holy Spirit", status: "Draft",
+    intro: "Prayer is how we talk with God about real life, and how we learn to listen for the Holy Spirit's leading.",
+    truth: "God still speaks and He listens, and He wants a real, ongoing conversation with you.",
+    ref: "John 10:27 · Philippians 4:6–7",
+    person: [
+      { label: "Praying when it's hard", say: "I pray mostly when something's wrong or someone asks me to, and I'm curious what more there could be.", next: "Pick a regular time and place to talk with God, and start there." },
+      { label: "Praying on purpose", say: "I've started praying on purpose, as part of a regular rhythm, not just in emergencies.", next: "Add listening. After you pray, sit quietly and ask, \"What do You want me to know?\"" },
+      { label: "Talking and listening", say: "Prayer is a rhythm that holds. I bring God my real life, and I'm learning to listen for the Spirit's leading.", next: "Before your next big decision, pray first and wait before you decide." },
+      { label: "Led by the Spirit", say: "I bring my decisions to God before I make them and follow where the Spirit leads. And I'm passing it on, by praying with others and helping them learn to pray.", next: "Invite someone to pray with you regularly, and let them hear how you pray." }
+    ]
+  },
+  {
+    id: "scripture", name: "Scripture", status: "Draft",
+    intro: "The Bible is how we get to know Jesus: what He said, what He did, and what it means for how we live.",
+    truth: "The Bible is God's Word, breathed out by Him, and it gets the final say in how we live.",
+    ref: "2 Timothy 3:16–17",
+    person: [
+      { label: "Hearing it taught", say: "I mostly hear the Bible when it's taught on a weekend, and I'm curious to read it for myself.", next: "Start a short reading plan and pick a set time to read." },
+      { label: "Reading on my own", say: "I've started reading the Bible on my own, on purpose, and I'm building it into a regular rhythm.", next: "Every time you read, ask one question: what do I do with this?" },
+      { label: "Letting it shape me", say: "Reading the Bible is a rhythm that holds, and what I read is starting to shape how I live.", next: "Choose one thing you read this week and actually do it." },
+      { label: "Giving it the final word", say: "I let Scripture have the final word, even when it costs me something. And I'm passing it on, by reading it with others and helping them understand it.", next: "Read through a book of the Bible with someone newer in faith." }
+    ]
+  },
+  {
+    id: "weekend-worship", name: "Weekend Worship", status: "Wording locked",
+    intro: "When we gather to worship, we take our eyes off ourselves, hear from God together, and get a clear next step. And we remember we're not following Jesus alone.",
+    truth: "God is worthy of our worship, and He made us to worship Him together, not alone.",
+    ref: "Psalm 95:6 · Hebrews 10:24–25",
+    person: [
+      { label: "Coming when I can", say: "I come to worship when I can, and I'm figuring out what kind of priority it needs in my life.",
+        rhythm: "Coming a little more often than I used to.", depth: "Paying attention to what's being said, asking questions, noticing when something connects.",
+        next: "Pick your service time and treat it as a standing plan, not a decision you remake every Saturday." },
+      { label: "Building the rhythm", say: "I've decided weekend worship matters to me, and I'm building it into a regular rhythm.",
+        rhythm: "My rhythm is getting steadier, with fewer weekends lost to \"something came up.\"", depth: "Coming ready, not just showing up. Joining in the singing and prayer instead of watching. Leaving with one thing to take home.",
+        next: "Before you leave each weekend, settle on the next step from the message and try it that week." },
+      { label: "All in when I'm here", say: "Weekend worship is an established rhythm that holds, even in busy seasons. When I'm here, I'm all in, listening for my next step and taking it.",
+        rhythm: "The rhythm holds through harder seasons, not just busy ones.", depth: "Taking next steps sooner and carrying what I hear into my week. Coming to communion and the giving moment on purpose, not on autopilot.",
+        next: "Next time the song or style isn't your favorite, worship anyway and ask God, \"What do You want from me today?\"" },
+      { label: "Giving my life back", say: "Weekend worship is becoming more than a place to get something from Jesus. It's where I keep giving my life back to Him. And I'm passing it on, by my example when we gather and by inviting others to take their next step with me.",
+        rhythm: "Coming even when I don't feel like it, because it's not about how I feel.", depth: "Letting go of my preferences more fully. Worshiping through grief and hard seasons. Passing it on in deeper ways: from example, to inviting, to walking with someone.",
+        next: "Pick one person to walk with in worship. Sit with them, pray for them, and talk about the message afterward. Or serve on a weekend team so others can worship." }
+    ]
+  },
+  {
+    id: "community-life", name: "Community Life", status: "Draft",
+    intro: "Nobody follows Jesus alone. This is about being known by people who will show up for you.",
+    truth: "God never meant for anyone to follow Jesus alone. We grow best when we're known.",
+    ref: "Acts 2:42–47 · Ecclesiastes 4:9–10",
+    person: [
+      { label: "Checking it out", say: "I've checked out a group or gathering, but I'm not really connected to anyone yet.", next: "Try one group for a few weeks before you decide." },
+      { label: "Showing up", say: "I've joined a group, and I'm choosing to show up as a regular part of my life.", next: "Make group night a standing appointment, and get one person's number." },
+      { label: "Known and knowing", say: "My group is a rhythm that holds. People there know my real life, and I know theirs.", next: "Check in on one person between meetings." },
+      { label: "Making room for others", say: "I make room in my life for others to belong. And I'm passing it on, by hosting, leading, or walking alongside someone newer in faith.", next: "Invite someone who doesn't have a group yet." }
+    ]
+  },
+  {
+    id: "serving", name: "Serving", status: "Draft",
+    intro: "Serving is how we use what God gave us to make room for someone else's next step.",
+    truth: "Jesus came to serve, not to be served, and following Him means we serve too.",
+    ref: "Mark 10:45 · 1 Peter 4:10",
+    person: [
+      { label: "Helping when asked", say: "I've helped out when asked, and I'm figuring out where I might fit.", next: "Join a team instead of waiting to be asked." },
+      { label: "Part of a team", say: "I've joined a team, and serving is becoming a regular part of my life.", next: "Get to know the people you serve with, not just the task." },
+      { label: "Counted on", say: "Serving is a rhythm that holds. My team counts on me, and I count on them.", next: "Bring a friend to serve alongside you." },
+      { label: "Bringing others along", say: "Serving has become how I live, not just what I do on a team. And I'm passing it on, by bringing others along and helping them find where they fit.", next: "Help someone new find their place, and walk with them through their first few times." }
+    ]
+  },
+  {
+    id: "generosity", name: "Generosity", status: "Draft · deferred",
+    intro: "Giving is one way we trust God with what matters to us and help more people take their next step.",
+    truth: "Everything we have comes from God, and being generous is how we trust Him with it.",
+    ref: "Psalm 24:1 · 2 Corinthians 9:7",
+    person: [
+      { label: "Giving when moved", say: "I've given, but not on a rhythm. Usually when I'm here, when I have a little extra, or when I feel moved.", next: "Pick an amount and a rhythm. A recurring gift makes it easy." },
+      { label: "Giving in rhythm", say: "I give on purpose, in a regular rhythm. Right now the habit matters more than the amount.", next: "Figure out what percentage of your income you're giving now." },
+      { label: "Giving by percentage", say: "I give a percentage of my income, not just an amount, and I'm moving that percentage toward 10%.", next: "Pick a date to grow your percentage. Even 1% is a real step." },
+      { label: "Giving first", say: "I give 10% or more, and giving comes first, not from what's left over. And I'm passing it on, by telling my story and helping others take their first step in generosity.", next: "Share your giving story with someone who's just starting." }
+    ]
+  },
+  {
+    id: "my-one", name: "Reaching My ONE", status: "Draft",
+    intro: "Your ONE is a person in your life who's far from God. This is about letting the good news about Jesus move through you to them.",
+    truth: "Jesus came to seek and save the lost, and He sends every one of us to do the same.",
+    ref: "Luke 19:10 · Matthew 28:19–20",
+    person: [
+      { label: "Thinking about my ONE", say: "I have people in my life who are far from God, and I'm starting to think about who my ONE might be.", next: "Ask God to show you who your ONE is, and write their name down." },
+      { label: "Praying by name", say: "I know who my ONE is, and I'm praying for them by name, on purpose.", next: "Learn to tell your own story of following Jesus in a couple of minutes." },
+      { label: "Inviting and sharing", say: "Praying for my ONE is a rhythm that holds, and I invite them and share my story when the moment fits.", next: "Stay with your ONE past the invite. Keep showing up in their life." },
+      { label: "Walking with my ONE", say: "I'm walking with my ONE toward Jesus, whatever it costs me. And I'm passing it on, by helping others find and reach their ONE.", next: "Help someone else name their ONE and start praying." }
+    ]
+  }
+];
+
+let state = { area: "foundational-truth", pick: null };
+
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v;
+    else if (k === "style") n.style.cssText = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  kids.flat().forEach(c => { if (c != null) n.append(c.nodeType ? c : document.createTextNode(c)); });
+  return n;
+};
+
+function renderTabs() {
+  document.getElementById("areas").replaceChildren(...AREAS.map(a =>
+    el("button", { type: "button", class: "tab", role: "tab", "aria-selected": String(a.id === state.area),
+      onclick: () => { state.area = a.id; state.pick = null; setHash(); render(); } }, a.name)
+  ));
+}
+
+function renderFunnel(area) {
+  const f = document.getElementById("funnel");
+  f.classList.toggle("has-pick", state.pick !== null);
+  f.replaceChildren(...STEPS.map((s, i) =>
+    el("button", { type: "button", class: "tier", "data-i": String(i), "aria-pressed": String(state.pick === i),
+      onclick: () => { state.pick = state.pick === i ? null : i; render(); } },
+      el("span", { class: "step" }, s.name),
+      el("span", { class: "label" }, area.person[i].label)
+    )
+  ));
+}
+
+function personCard(area, i) {
+  const s = STEPS[i], d = area.person[i];
+  const card = el("article", { class: "card" + (state.pick === i ? " is-pick" : ""), style: `--card-accent:${s.color}` },
+    el("div", { class: "card-head" },
+      el("span", { class: "chip", style: `background:${s.color};color:${s.ink}` }, s.name)),
+    el("p", { class: "say" }, d.say)
+  );
+  if (state.pick === i) {
+    if (d.rhythm) {
+      card.append(el("h3", {}, "Growing within this step"),
+        el("dl", { class: "kv" }, el("dt", {}, "Rhythm"), el("dd", {}, d.rhythm), el("dt", {}, "Depth"), el("dd", {}, d.depth)));
+    }
+    card.append(el("div", { class: "next" },
+      el("span", { class: "tag" }, i === 3 ? "KEEP GROWING" : "ONE WAY TO TAKE A NEXT STEP"),
+      el("p", {}, d.next)));
+  }
+  return card;
+}
+
+function renderDetail(area) {
+  const idx = state.pick === null ? [0, 1, 2, 3] : [state.pick];
+  const items = idx.map(i => personCard(area, i));
+  if (state.pick === null) items.unshift(el("p", { class: "sub" }, "Which of these sounds most like you right now? Pick the one that fits, not the one you wish fit."));
+  else items.push(el("button", { type: "button", class: "tab", style: "align-self:flex-start", onclick: () => { state.pick = null; render(); } }, "See all four steps"));
+  document.getElementById("detail").replaceChildren(...items);
+}
+
+function render() {
+  const area = AREAS.find(a => a.id === state.area);
+  renderTabs();
+  document.getElementById("area-name").textContent = area.name;
+  document.getElementById("area-intro").textContent = area.intro;
+  document.getElementById("truth-text").textContent = area.truth;
+  document.getElementById("truth-ref").textContent = area.ref;
+  renderFunnel(area);
+  renderDetail(area);
+}
+
+function setHash() { try { history.replaceState(null, "", "#" + state.area); } catch (e) {} }
+function fromHash() {
+  const h = (location.hash || "").slice(1);
+  if (AREAS.some(a => a.id === h)) { state.area = h; state.pick = null; }
+}
+window.addEventListener("hashchange", () => { fromHash(); render(); });
+fromHash();
+render();
+</script>
+</body>
+</html>
