@@ -92,6 +92,13 @@ h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 46px; 
 .next { background: var(--panel-2); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
 .next .tag { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: var(--orange); }
 
+
+/* Examples box (draft) */
+.voices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; background: var(--panel-2); border-radius: 10px; padding: 12px 14px; }
+.voices h4 { margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--teal); }
+.voices ul { margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.voices .draft { grid-column: 1 / -1; margin: 0; font-size: 12px; color: var(--ink-quiet); }
+
 /* Footer band */
 .band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--rule); padding-top: 22px; }
 .band div { display: flex; flex-direction: column; gap: 4px; }
@@ -104,6 +111,7 @@ h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 46px; 
   .band { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
+  .voices { grid-template-columns: 1fr; }
   .wrap { padding: 24px 16px; }
   .tier { height: 100px; padding: 0 40px; clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 26px 100%); }
   .tier[data-i="2"], .tier[data-i="3"] { padding: 0 32px; }
@@ -325,6 +333,93 @@ const AREAS = [
   }
 ];
 
+// Draft examples for team review. For each area, one entry per step
+// (Exploring, Engaging, Consistent, Surrendered):
+//   sounds = things people at this step might hear themselves say
+//   holds  = thoughts that can keep someone where they are
+const VOICES = {
+  "foundational-truth": [
+    { sounds: ["I pray when things fall apart.", "I believe in God, I just don't think about Him much day to day."],
+      holds: ["I don't know enough to understand it.", "I'm not sure I believe all of it."] },
+    { sounds: ["I didn't know the Bible actually said that about God.", "I always pictured God as more of a referee."],
+      holds: ["Theology feels like it's for pastors, not me.", "What if I find out something I don't like?"] },
+    { sounds: ["My first thought in a hard moment is starting to be prayer.", "I'm realizing that paycheck wasn't just my doing."],
+      holds: ["I'm still more comfortable handling things myself.", "I know it in my head, but my gut hasn't caught up."] },
+    { sounds: ["That part of my life is His too.", "I want to know Him, not just a version of Him that fits me."],
+      holds: ["If I give Him that area, I don't know what He'll ask.", "I've got the basics down. I'm good."] }
+  ],
+  "prayer": [
+    { sounds: ["I pray when there's an emergency.", "I say grace, but that's about it."],
+      holds: ["I don't know what to say.", "I'm not sure God really listens to me."] },
+    { sounds: ["I've started praying on my drive to work.", "I'm trying to be quiet for a minute and listen."],
+      holds: ["My mind wanders the second I start.", "I don't have time to sit still."] },
+    { sounds: ["I think God's nudging me to call her.", "I prayed about it before I decided."],
+      holds: ["What if I'm just hearing myself?", "I got it wrong last time."] },
+    { sounds: ["I'm asking Him to change me, not just my situation.", "Can I pray with you right now?"],
+      holds: ["Praying out loud with someone feels awkward.", "I'm not spiritual enough to teach anyone to pray."] }
+  ],
+  "scripture": [
+    { sounds: ["I hear the Bible on Sundays.", "I've got a Bible somewhere at home."],
+      holds: ["I don't know where to start.", "It's confusing and hard to understand."] },
+    { sounds: ["I'm reading through Mark.", "I listen to a chapter on the way to work."],
+      holds: ["I keep falling behind on the plan.", "I read it, but I forget it by lunch."] },
+    { sounds: ["I read that, so I did something about it.", "That verse changed how I handled the argument."],
+      holds: ["I like learning more than doing.", "Some parts don't apply to my life."] },
+    { sounds: ["I didn't like what it said, but I did it anyway.", "Want to read through James with me?"],
+      holds: ["I don't know enough to lead someone else.", "That part is cultural, not for today."] }
+  ],
+  "weekend-worship": [
+    { sounds: ["I come when I can.", "I like to watch online in my pajamas."],
+      holds: ["Sundays are my only day to rest.", "I don't really connect with the music."] },
+    { sounds: ["We've picked our service time and we're sticking with it.", "I try to take one thing home each week."],
+      holds: ["Something always comes up on the weekend.", "I don't know anyone there."] },
+    { sounds: ["Even in the busy season, we're there.", "I came ready this week."],
+      holds: ["I already know most of what they're going to say.", "I'm here, but I'm not always all in."] },
+    { sounds: ["It wasn't my favorite song, but I worshiped anyway.", "Come sit with us this Sunday."],
+      holds: ["It's not about me, but I still have my preferences.", "I'll invite someone once things settle down."] }
+  ],
+  "community-life": [
+    { sounds: ["I've got friends, but nobody really knows what's going on with me.", "I'm fine on my own."],
+      holds: ["I've been burned by church people before.", "My schedule doesn't work for groups."] },
+    { sounds: ["I went to group and actually shared something.", "We grab coffee pretty regularly now."],
+      holds: ["I don't want to be a burden.", "I'll share when I'm ready."] },
+    { sounds: ["She texted to check on me before I said anything.", "They know the real me."],
+      holds: ["I'm better at helping than being helped.", "Letting people in this far feels risky."] },
+    { sounds: ["Tell me if you see something I'm missing.", "You should come to our group."],
+      holds: ["I don't like being challenged.", "Hosting feels like too much."] }
+  ],
+  "serving": [
+    { sounds: ["I'll help if somebody asks.", "I pitched in at the event."],
+      holds: ["I don't know what I'd be good at.", "I'm too busy right now."] },
+    { sounds: ["I just joined a team.", "I'm learning how it all works."],
+      holds: ["What if I mess it up?", "I'll serve once my life settles down."] },
+    { sounds: ["My team needs me on Sunday.", "I noticed my neighbor needed help, so I went over."],
+      holds: ["I'm getting burned out.", "It's someone else's turn."] },
+    { sounds: ["I'll take that job. Nobody else wants it.", "Want to serve with me this week?"],
+      holds: ["If I don't do it, it won't get done right.", "I don't want to be in charge."] }
+  ],
+  "generosity": [
+    { sounds: ["I give when I hear about a need that hits me.", "I give when I feel like I'm supposed to."],
+      holds: ["I don't have enough money to give.", "I'll give once I'm out of debt."] },
+    { sounds: ["I decided what to give before Sunday.", "I'm giving more often than I used to."],
+      holds: ["I'll start when I have more left over.", "I'm not sure where the money goes."] },
+    { sounds: ["We set up a recurring gift.", "We figured out our percentage."],
+      holds: ["10% just isn't realistic for us.", "We give in other ways."] },
+    { sounds: ["Giving comes off the top now.", "Let me tell you how we got started."],
+      holds: ["We've already done our part.", "Talking about money feels too private."] }
+  ],
+  "my-one": [
+    { sounds: ["I know a few people who don't go to church.", "I wonder if God could use me."],
+      holds: ["I don't want to be pushy.", "That's what pastors are for."] },
+    { sounds: ["I've been praying for my neighbor by name.", "I'm making time for her on purpose."],
+      holds: ["What if they ask something I can't answer?", "I don't want to ruin the friendship."] },
+    { sounds: ["I told him how Jesus changed my life.", "I'm watching for the right moment."],
+      holds: ["There's never a good time.", "They seem fine without God."] },
+    { sounds: ["I invited her to Easter, and I'll keep praying either way.", "Who's your ONE? Let's pray for them together."],
+      holds: ["I've asked before and they said no.", "I'm not sure it's making a difference."] }
+  ]
+};
+
 let state = { area: "foundational-truth", pick: null };
 
 const el = (tag, attrs = {}, ...kids) => {
@@ -366,6 +461,13 @@ function personCard(area, i) {
     el("p", { class: "say" }, d.say)
   );
   if (state.pick === i) {
+    const v = (VOICES[area.id] || [])[i];
+    if (v) {
+      card.append(el("div", { class: "voices" },
+        el("div", {}, el("h4", {}, "You might hear yourself say"), el("ul", {}, ...v.sounds.map(t => el("li", {}, "\u201C" + t + "\u201D")))),
+        el("div", {}, el("h4", {}, "What might be holding you back"), el("ul", {}, ...v.holds.map(t => el("li", {}, "\u201C" + t + "\u201D")))),
+        el("p", { class: "draft" }, "Draft examples. We're still shaping these.")));
+    }
     if (d.rhythm) {
       card.append(el("h3", {}, "Growing within this step"),
         el("dl", { class: "kv" }, el("dt", {}, "Rhythm"), el("dd", {}, d.rhythm), el("dt", {}, "Depth"), el("dd", {}, d.depth)));
