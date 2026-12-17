@@ -158,21 +158,29 @@ h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 46px; 
 const STEPS = [
   { name: "Exploring",   color: "#E8E9EB", ink: "#333330" },
   { name: "Engaging",    color: "#98D6D2", ink: "#333330" },
-  { name: "Committed",   color: "#185980", ink: "#FFFFFF" },
+  { name: "Consistent",  color: "#185980", ink: "#FFFFFF" },
   { name: "Surrendered", color: "#FAB11C", ink: "#333330" }
 ];
 
 const AREAS = [
   {
-    id: "foundational-truth", name: "Foundational Truth", status: "New · draft",
-    intro: "What we believe about Jesus shapes how we live. This is about building your life on what's actually true, not just on what feels true.",
-    truth: "Jesus is God, He died and rose again, and what He says is true for everyone, whether it feels true or not.",
-    ref: "John 14:6 · 1 Corinthians 15:3–4",
+    id: "foundational-truth", name: "Foundational Truth", status: "Draft (Jan 4)",
+    intro: "What we believe about God shapes how we follow Him. When we know who He really is, we stop asking Him to fit our plans and start building our lives on His.",
+    truth: "God has shown us who He really is. When we build our lives on that truth, He stops being our backup plan and becomes the source of everything.",
+    ref: "Jeremiah 9:23–24 · Matthew 7:24–25",
     person: [
-      { label: "Asking honest questions", say: "I have real questions about what Christians believe, and I'm curious what's actually true.", next: "Bring one honest question to a group leader or a pastor. No question is off limits." },
-      { label: "Learning what we believe", say: "I'm learning on purpose what we believe about Jesus, and why it matters.", next: "Take First Steps, and write down anything you're still unsure about." },
-      { label: "Seeing life through it", say: "I know what I believe and why, and it's starting to change how I see the world around me.", next: "The next time a big issue hits the news, ask first: what does Jesus say about this?" },
-      { label: "Standing on it", say: "I build my life on what's true, even when the culture pushes back. And I'm passing it on, by helping others work through their honest questions.", next: "Walk through the basics of faith with someone newer to following Jesus." }
+      { label: "A backup plan", say: "I know some things about God, but if I'm honest, He's more of a backup plan than the center of my life. I'm curious what it would look like to really know Him and how I could even do that.",
+        rhythm: "Turning to God a little more often, not only when I'm stuck.", depth: "Asking honest questions about who God is. Noticing what I assume about Him, and where those ideas came from.",
+        next: "Take First Steps. Or pick one thing God says about Himself in Scripture (Father, Shepherd, Provider) and keep coming back to the question, \"If that's true, what changes for me?\"" },
+      { label: "Learning on His terms", say: "I'm learning what's actually true about God, not just what I assumed, and it's showing me where I've been relating to Him on my terms instead of His.",
+        rhythm: "Learning about God on purpose, more regularly, through teaching, Scripture, good books or a group.", depth: "Comparing what I assumed with what's actually true. Noticing where I still want God on my terms.",
+        next: "The next time you'd normally handle something yourself and call on God only if it goes wrong, bring it to Him first." },
+      { label: "Turning to Him first", say: "Learning who God is has become a regular part of my life, and it's reshaping how I relate to Him. He's becoming the first place I turn, and I'm seeing His hand in things I used to credit to myself.",
+        rhythm: "Turning to God first is becoming a habit, even in ordinary moments.", depth: "Thanking Him for things I used to take credit for, and letting His Spirit in me convict me of sin. Trusting what's true about Him even when my feelings and habits say otherwise.",
+        next: "Name one part of your life you've kept God out of, and pray, \"This is Yours too.\"" },
+      { label: "Building on who He is", say: "I'm building my life on who God is, not who I want Him to be, and I'm letting Him have control (even the things that I used to keep Him out of). And I'm passing it on by helping someone else work through their questions and discover who He really is.",
+        rhythm: "Going back to who God is when life shakes me.", depth: "Handing over the areas I used to keep for myself. Holding onto what's true when circumstances or culture push back. Passing it on in deeper ways: from listening to someone's questions, to exploring answers together, to helping them build on what's true.",
+        next: "When someone brings you an honest question about God, don't rush to an answer. Explore it together and point them to who He really is." }
     ]
   },
   {
@@ -196,15 +204,23 @@ const AREAS = [
     ]
   },
   {
-    id: "scripture", name: "Scripture", status: "Draft",
-    intro: "The Bible is how we get to know Jesus: what He said, what He did, and what it means for how we live.",
-    truth: "The Bible is God's Word, breathed out by Him, and it gets the final say in how we live.",
-    ref: "2 Timothy 3:16–17",
+    id: "scripture", name: "Scripture", status: "Draft (Jan 4)",
+    intro: "You can't follow someone you don't know. Scripture is how we get to know Jesus, and how God shapes us into people who look like Him.",
+    truth: "The Bible is God's Word, living and active, and it comes alive in us when we're actively living in it.",
+    ref: "Hebrews 4:12 · 2 Timothy 3:16–17",
     person: [
-      { label: "Hearing it taught", say: "I mostly hear the Bible when it's taught on a weekend, and I'm curious to read it for myself.", next: "Start a short reading plan and pick a set time to read." },
-      { label: "Reading on my own", say: "I've started reading the Bible on my own, on purpose, and I'm building it into a regular rhythm.", next: "Every time you read, ask one question: what do I do with this?" },
-      { label: "Letting it shape me", say: "Reading the Bible is a rhythm that holds, and what I read is starting to shape how I live.", next: "Choose one thing you read this week and actually do it." },
-      { label: "Giving it the final word", say: "I let Scripture have the final word, even when it costs me something. And I'm passing it on, by reading it with others and helping them understand it.", next: "Read through a book of the Bible with someone newer in faith." }
+      { label: "Hearing it", say: "I hear the Bible on weekends and here and there, but it still feels like a book I'm not sure how to dig into on my own.",
+        rhythm: "Reading or listening to the Bible a little more often than I used to.", depth: "Paying attention when it's taught. Holding onto a verse or a question that sticks with me.",
+        next: "Pick one book, like the Gospel of Mark, and read or listen to a little of it most days, asking, \"What does this show me about Jesus?\"" },
+      { label: "Digging in", say: "I've started digging into the Bible on my own, on purpose, and I'm working toward making it a habit.",
+        rhythm: "Fewer days missed. Reading or listening is becoming part of my routine.", depth: "Using a simple plan or a Bible app so I'm not guessing where to start. Asking, \"What does this show me about God, and about me?\"",
+        next: "Each time you read, settle on one thing to do with it, and try it that day." },
+      { label: "Living what I read", say: "Being in God's Word has become a regular part of my life, and I'm starting to live what I read, not just learn it.",
+        rhythm: "The habit holds through busy and hard seasons.", depth: "Asking, \"What do I do with this?\" and then doing it. Letting Scripture shape my decisions, not just confirm them.",
+        next: "The next time Scripture challenges something in your life, don't explain it away. Ask God what obeying it would look like, and take that step." },
+      { label: "Shaping who I'm becoming", say: "God's Word is shaping who I'm becoming, and I keep letting it have the final say, even when it costs me. And I'm passing it on by digging into it with someone else.",
+        rhythm: "Going back to God's Word first, especially when life is hard.", depth: "Letting it challenge what I want, not just comfort me. Hiding it in my heart so it's there when I need it. Passing it on in deeper ways: from sharing what I'm reading, to reading a book of the Bible together, to helping someone learn to dig in on their own.",
+        next: "Invite someone to read through a book of the Bible with you, and talk about what you're each learning." }
     ]
   },
   {
@@ -248,15 +264,23 @@ const AREAS = [
     ]
   },
   {
-    id: "serving", name: "Serving", status: "Draft",
-    intro: "Serving is how we use what God gave us to make room for someone else's next step.",
+    id: "serving", name: "Serving", status: "Draft (Jan 4)",
+    intro: "There's nothing closer to the heart of Jesus than putting others' needs above our own. Serving is where following Jesus gets practical — it's how we use what God gave us to make room for someone else to take a next step.",
     truth: "Jesus came to serve, not to be served, and following Him means we serve too.",
-    ref: "Mark 10:45 · 1 Peter 4:10",
+    ref: "Mark 10:45 · Philippians 2:3–4",
     person: [
-      { label: "Helping when asked", say: "I've helped out when asked, and I'm figuring out where I might fit.", next: "Join a team instead of waiting to be asked." },
-      { label: "Part of a team", say: "I've joined a team, and serving is becoming a regular part of my life.", next: "Get to know the people you serve with, not just the task." },
-      { label: "Counted on", say: "Serving is a rhythm that holds. My team counts on me, and I count on them.", next: "Bring a friend to serve alongside you." },
-      { label: "Bringing others along", say: "Serving has become how I live, not just what I do on a team. And I'm passing it on, by bringing others along and helping them find where they fit.", next: "Help someone new find their place, and walk with them through their first few times." }
+      { label: "Pitching in", say: "I pitch in when someone asks or a need is right in front of me, and I'm starting to wonder where God might want me to serve.",
+        rhythm: "Saying yes a little more often when someone asks.", depth: "Noticing what I enjoy and what I'm good at. Asking God where He wants me.",
+        next: "Stop by Next Steps after a service, say you'd like to try a team, and give one a test run." },
+      { label: "Choosing a place", say: "I've chosen a place to serve at Journey on purpose, and I'm showing up and learning the ropes.",
+        rhythm: "Showing up on my team more steadily.", depth: "Learning the ropes and the people. Seeing the people behind the task.",
+        next: "Put your serving dates on your calendar like any other commitment, and get to know one person on your team beyond the task." },
+      { label: "Counted on", say: "I'm not just filling a spot anymore. My team counts on me, serving has become a regular part of my life, and I'm starting to see the needs around me differently, at Journey and beyond.",
+        rhythm: "Serving holds through busy seasons, and when I can't be there, I let my team know.", depth: "Serving even when it's inconvenient. Noticing needs in my world outside of church and stepping in.",
+        next: "The next time you see a need nobody's handling, at Journey or anywhere else, step in without waiting to be asked." },
+      { label: "Owning it", say: "Serving isn't something I fit into my schedule anymore. It's how I live, at Journey and everywhere else. I keep watching for needs and stepping in without being asked. And I'm passing it on by helping someone else find their place to serve.",
+        rhythm: "Serving even when nobody notices or says thanks.", depth: "I'm not just serving anymore. I'm beginning to lead by example and role. Passing it on in deeper ways: from inviting a friend to serve with me, to training someone new, to helping someone lead.",
+        next: "Invite a friend to serve with you, or ask your team leader how you could help train someone new." }
     ]
   },
   {
